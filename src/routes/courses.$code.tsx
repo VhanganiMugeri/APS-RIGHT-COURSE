@@ -44,7 +44,7 @@ function Subject({ label, value }: { label: string; value: string }) {
 
 function Page() {
   const { programme: p } = Route.useLoaderData();
-  const careers = p.career.split(/[,.]\s+/).filter((c) => c.length > 3).slice(0, 10);
+  const careers = p.career.split(/[,.]\s+/).filter((c: string) => c.length > 3).slice(0, 10);
 
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-10">
@@ -70,7 +70,7 @@ function Page() {
           <div className="rounded-2xl bg-white/15 backdrop-blur px-4 py-3">
             <div className="text-[11px] uppercase tracking-wider opacity-80">Campus</div>
             <div className="text-lg font-bold mt-0.5 flex items-center gap-1.5"><MapPin className="h-4 w-4" />{p.campus}</div>
-            <div className="text-xs opacity-80 mt-1">{p.campus.split("/").map((c) => campusFullName(c.trim())).join(" · ")}</div>
+            <div className="text-xs opacity-80 mt-1">{p.campus.split("/").map((c: string) => campusFullName(c.trim())).join(" · ")}</div>
           </div>
           <div className="rounded-2xl bg-white/15 backdrop-blur px-4 py-3">
             <div className="text-[11px] uppercase tracking-wider opacity-80">Type</div>
@@ -96,7 +96,7 @@ function Page() {
           <p className="text-sm text-muted-foreground leading-relaxed">{p.career}</p>
           {careers.length > 1 && (
             <div className="mt-4 flex flex-wrap gap-2">
-              {careers.map((c, i) => (
+              {careers.map((c: string, i: number) => (
                 <span key={i} className="rounded-full gradient-soft px-3 py-1 text-xs font-medium text-foreground">{c.trim()}</span>
               ))}
             </div>
